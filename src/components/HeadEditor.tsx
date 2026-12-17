@@ -162,42 +162,6 @@ export default function HeadEditor({
     }
   };
 
-  const handleTestPush = async () => {
-    setSaving(true);
-    setFeedback(null);
-    try {
-      const res = await fetch("/api/push/test", { method: "POST" });
-      const data = (await res.json()) as {
-        configured?: boolean;
-        sent?: number;
-        total?: number;
-        error?: string;
-      };
-      if (!res.ok) {
-        setFeedback({
-          type: "err",
-          text: data.error || "Failed to send test notification.",
-        });
-        return;
-      }
-      if (!data.configured) {
-        setFeedback({
-          type: "err",
-          text: "Push keys (VAPID) are not configured in environment variables yet.",
-        });
-      } else {
-        setFeedback({
-          type: "ok",
-          text: `Test notification sent to ${data.sent ?? 0}/${data.total ?? 0} subscribed device(s).`,
-        });
-      }
-    } catch {
-      setFeedback({ type: "err", text: "Error sending test notification." });
-    } finally {
-      setSaving(false);
-    }
-  };
-
   if (!status.authenticated) {
     return (
       <main className="emerald-board-bg flex min-h-[100dvh] w-full items-center justify-center p-4">
@@ -520,15 +484,6 @@ export default function HeadEditor({
             className="rounded-xl border border-[#caa238] bg-white px-4 py-2.5 text-sm font-bold text-[#08482f] transition hover:bg-[#f4e5bc]/40 disabled:opacity-60"
           >
             Save Silently
-          </button>
-
-          <button
-            type="button"
-            disabled={saving}
-            onClick={handleTestPush}
-            className="rounded-xl border border-[#781118]/40 bg-[#781118] px-4 py-2.5 text-sm font-bold text-[#fdf7e2] transition hover:bg-[#8f161e] disabled:opacity-60"
-          >
-            Test Alert
           </button>
         </div>
       </div>
