@@ -377,8 +377,8 @@ export default function HeadEditor({
         <div className="mt-4 space-y-2.5">
           <div className="grid grid-cols-[1.1fr_1fr_1fr] gap-2 px-2 text-xs font-extrabold uppercase tracking-wide text-[#08482f]">
             <span>Namaz</span>
-            <span>Azaan (اذان)</span>
-            <span>Ekhāmat (اقامت)</span>
+            <span>Adhan (اذان)</span>
+            <span>Iqamah (اقامت)</span>
           </div>
 
           {PRAYER_KEYS.map((key) => {

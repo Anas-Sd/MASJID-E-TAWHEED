@@ -7,12 +7,12 @@ export interface PrayerLabels {
 }
 
 export const PRAYER_LABELS: Record<PrayerKey, PrayerLabels> = {
-  fazar: { urdu: "فجر", en: "Fazar", te: "ఫజర్" },
-  zohar: { urdu: "ظہر", en: "Zohar", te: "జొహర్" },
-  asar: { urdu: "عصر", en: "Asar", te: "అసర్" },
-  magrib: { urdu: "مغرب", en: "Magrib", te: "మగ్రిబ్" },
+  fazar: { urdu: "فجر", en: "Fajr", te: "ఫజర్" },
+  zohar: { urdu: "ظہر", en: "Zuhr", te: "జొహర్" },
+  asar: { urdu: "عصر", en: "Asr", te: "అసర్" },
+  magrib: { urdu: "مغرب", en: "Maghrib", te: "మగ్రిబ్" },
   isha: { urdu: "عشاء", en: "Isha", te: "ఇషా" },
-  jumah: { urdu: "جمعه", en: "JUMAH", te: "జుమ్మా" },
+  jumah: { urdu: "جمعه", en: "JUMU'AH", te: "జుమ్మా" },
 };
 
 export interface BoardTranslations {
@@ -50,8 +50,8 @@ export const SECONDARY_COPY: Record<SecondaryLang, BoardTranslations> = {
     monthLabel: "Month",
     hijriLabel: "Hijri",
     bannerTitle: "NAMAZ TIMINGS",
-    colEkhamat: "Ekhāmat",
-    colAzaan: "Azaan",
+    colEkhamat: "Iqamah",
+    colAzaan: "Adhan",
     colNamaz: "Namaz",
     notifyOn: "Alerts On",
     notifyOff: "Notify Me",

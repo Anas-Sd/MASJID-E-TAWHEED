@@ -37,10 +37,10 @@ export function summarizeTimingChanges(
     const oldRow = prev.prayers[key];
     const newRow = next.prayers[key];
     if (oldRow.azaan !== newRow.azaan) {
-      changes.push(`${label} Azaan: ${newRow.azaan}`);
+      changes.push(`${label} Adhan: ${newRow.azaan}`);
     }
     if (oldRow.ekhamat !== newRow.ekhamat) {
-      changes.push(`${label} Ekhāmat: ${newRow.ekhamat}`);
+      changes.push(`${label} Iqamah: ${newRow.ekhamat}`);
     }
   }
   return changes;
