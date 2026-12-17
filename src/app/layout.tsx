@@ -1,42 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Amiri,
-  Cinzel,
-  Noto_Naskh_Arabic,
-  Noto_Sans_Telugu,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-sans",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-display",
-});
-
-const arabic = Noto_Naskh_Arabic({
-  subsets: ["arabic"],
-  weight: ["500", "600", "700"],
-  variable: "--font-arabic",
-});
-
-const amiri = Amiri({
-  subsets: ["arabic"],
-  weight: ["700"],
-  variable: "--font-bismillah",
-});
-
-const telugu = Noto_Sans_Telugu({
-  subsets: ["telugu"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-telugu",
-});
 
 export const metadata: Metadata = {
   title: "Masjid-e-Tawheed (Ahle Hadees) — Namaz Timings",
@@ -69,10 +32,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${cinzel.variable} ${arabic.variable} ${amiri.variable} ${telugu.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        />
+      </head>
       <body className="bg-[#052e1e] text-[#11241a] antialiased selection:bg-[#d4af37]/30">
         {children}
       </body>

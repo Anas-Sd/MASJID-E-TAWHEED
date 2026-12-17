@@ -10,23 +10,23 @@
 }
 
 .font-sans-ui {
-  font-family: var(--font-sans), var(--font-telugu), system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
 }
 
 .font-display-ui {
-  font-family: var(--font-display), var(--font-telugu), Georgia, serif;
+  font-family: "Cinzel", "Noto Sans Telugu", Georgia, serif;
 }
 
 .font-arabic-ui {
-  font-family: var(--font-arabic), "Noto Naskh Arabic", serif;
+  font-family: "Noto Naskh Arabic", serif;
 }
 
 .font-bismillah-ui {
-  font-family: var(--font-bismillah), var(--font-arabic), serif;
+  font-family: "Amiri", "Noto Naskh Arabic", serif;
 }
 
 .font-telugu-ui {
-  font-family: var(--font-telugu), var(--font-sans), sans-serif;
+  font-family: "Noto Sans Telugu", "Plus Jakarta Sans", sans-serif;
 }
 
 .gold-pill-shadow {
