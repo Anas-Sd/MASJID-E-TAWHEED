@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { PRAYER_LABELS } from "@/lib/i18n";
 import {
@@ -26,6 +27,7 @@ export default function HeadEditor({
   initialTimings: TimingsData;
   initialStatus: HeadStatus;
 }) {
+  const router = useRouter();
   const [status, setStatus] = useState<HeadStatus>(initialStatus);
   const [passcode, setPasscode] = useState("");
   const [showPasscode, setShowPasscode] = useState(false);
@@ -151,7 +153,8 @@ export default function HeadEditor({
         }
       }
       setFeedback({ type: "ok", text: summary });
-      await refreshStatus();
+      router.push("/");
+      router.refresh();
     } catch {
       setFeedback({ type: "err", text: "Network error while saving." });
     } finally {
