@@ -60,15 +60,15 @@ function TimePill({ value, highlight }: { value: string; highlight: boolean }) {
   const { time, period } = splitTimeAndPeriod(value);
   return (
     <div
-      className={`gold-pill-shadow flex h-full w-full items-center justify-center gap-1 rounded-full border-[1.5px] bg-gradient-to-b from-[#fffef7] via-[#fbf2d8] to-[#f2e2b3] px-1.5 py-0.5 ${
+      className={`gold-pill-shadow flex h-full w-full items-center justify-center gap-0.5 rounded-full border-[1.5px] bg-gradient-to-b from-[#fffef7] via-[#fbf2d8] to-[#f2e2b3] px-1 py-0.5 sm:gap-1 sm:px-1.5 ${
         highlight ? "border-[#f6d970] ring-1 ring-[#f6d970]/60" : "border-[#caa238]"
       }`}
     >
-      <span className="font-sans-ui text-[clamp(0.88rem,2.45vh,1.38rem)] font-extrabold leading-none tracking-tight text-[#082c1d] tabular-nums">
+      <span className="font-sans-ui text-[clamp(0.82rem,min(4vw,2.3vh),1.32rem)] font-extrabold leading-none tracking-tight text-[#082c1d] tabular-nums">
         {time}
       </span>
       {period && (
-        <span className="font-sans-ui text-[clamp(0.5rem,1.15vh,0.72rem)] font-extrabold leading-none text-[#781118]">
+        <span className="font-sans-ui text-[clamp(0.48rem,min(2.2vw,1.1vh),0.7rem)] font-extrabold leading-none text-[#781118]">
           {period}
         </span>
       )}
@@ -345,10 +345,10 @@ export default function MasjidBoard({
           {/* Hijri Month & Year Strip */}
           <section
             aria-label="Hijri Date"
-            className="mt-1 grid shrink-0 grid-cols-[auto_1fr_auto_auto] items-center gap-1 sm:gap-1.5"
+            className="mt-1 grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-1 sm:gap-1.5"
           >
             {/* Left Badge: Month / مہینہ */}
-            <div className="flex items-center gap-1 rounded-lg border border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-1.5 py-1 text-[#fdf7e2] shadow-sm">
+            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-1.5 py-1 text-[#fdf7e2] shadow-sm sm:px-2">
               <CalendarGlyph className="h-3.5 w-3.5 shrink-0 text-[#f3d574] sm:h-4 sm:w-4" />
               <div className="flex flex-col leading-none">
                 <span className="font-sans-ui text-[clamp(0.54rem,1.2vh,0.72rem)] font-bold">
@@ -356,7 +356,7 @@ export default function MasjidBoard({
                 </span>
                 <span
                   dir="rtl"
-                  className="font-arabic-ui text-[clamp(0.6rem,1.3vh,0.78rem)] font-semibold text-[#f7e19c]"
+                  className="font-arabic-ui text-[clamp(0.58rem,1.25vh,0.76rem)] font-semibold text-[#f7e19c]"
                 >
                   {URDU_FIXED.month}
                 </span>
@@ -364,31 +364,31 @@ export default function MasjidBoard({
             </div>
 
             {/* Center Hijri Month Arabic Pill */}
-            <div className="flex h-full items-center justify-center rounded-lg border-[1.5px] border-[#caa238] bg-gradient-to-b from-[#fffef8] to-[#f4e5bc] px-2 py-0.5 shadow-sm">
+            <div className="flex h-full min-w-0 items-center justify-center rounded-lg border-[1.5px] border-[#caa238] bg-gradient-to-b from-[#fffef8] to-[#f4e5bc] px-1.5 py-0.5 shadow-sm sm:px-2">
               <span
                 dir="rtl"
-                className="font-arabic-ui truncate text-[clamp(0.88rem,2.15vh,1.28rem)] font-bold leading-none text-[#7c1118]"
+                className="font-arabic-ui truncate text-[clamp(0.84rem,2.05vh,1.24rem)] font-bold leading-none text-[#7c1118]"
               >
                 {timings.hijriMonthArabic}
               </span>
             </div>
 
             {/* Hijri Year Pill */}
-            <div className="flex h-full items-center justify-center rounded-lg border-[1.5px] border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-2 py-0.5 shadow-sm">
-              <span className="font-sans-ui text-[clamp(0.86rem,2.1vh,1.24rem)] font-extrabold leading-none text-[#fdf7e2] tabular-nums">
+            <div className="flex h-full shrink-0 items-center justify-center rounded-lg border-[1.5px] border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-2 py-0.5 shadow-sm">
+              <span className="font-sans-ui text-[clamp(0.84rem,2.05vh,1.22rem)] font-extrabold leading-none text-[#fdf7e2] tabular-nums">
                 {timings.hijriYear}
               </span>
             </div>
 
             {/* Right Badge: Hijri / ہجری */}
-            <div className="flex items-center gap-1 rounded-lg border border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-1.5 py-1 text-[#fdf7e2] shadow-sm">
+            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#d4af37] bg-gradient-to-b from-[#0b5a3c] to-[#063825] px-1.5 py-1 text-[#fdf7e2] shadow-sm sm:px-2">
               <div className="flex flex-col items-end leading-none">
                 <span className="font-sans-ui text-[clamp(0.54rem,1.2vh,0.72rem)] font-bold">
                   {copy.hijriLabel}
                 </span>
                 <span
                   dir="rtl"
-                  className="font-arabic-ui text-[clamp(0.6rem,1.3vh,0.78rem)] font-semibold text-[#f7e19c]"
+                  className="font-arabic-ui text-[clamp(0.58rem,1.25vh,0.76rem)] font-semibold text-[#f7e19c]"
                 >
                   {URDU_FIXED.hijri}
                 </span>
@@ -430,17 +430,17 @@ export default function MasjidBoard({
             className="mt-1 grid min-h-0 flex-1 grid-rows-[auto_repeat(6,minmax(0,1fr))] gap-1 rounded-2xl border-2 border-[#d4af37] bg-gradient-to-b from-[#084d33] via-[#063d28] to-[#042a1b] p-1.5 shadow-inner sm:gap-1.5 sm:p-2"
           >
             {/* Table Column Headers (Exact Poster R-to-L order: Ekhāmat | Azaan | Namaz) */}
-            <div className="grid grid-cols-[1fr_1fr_1.18fr] items-center gap-1.5 border-b border-[#d4af37]/55 pb-1 text-[#fdf7e2] sm:gap-2">
+            <div className="grid grid-cols-[minmax(0,0.88fr)_minmax(0,0.88fr)_minmax(0,1.44fr)] items-center gap-1 border-b border-[#d4af37]/55 pb-1 text-[#fdf7e2] sm:gap-2">
               {/* Ekhāmat Header (Left) */}
               <div className="flex items-center justify-center gap-1">
-                <ClockGlyph className="h-3.5 w-3.5 shrink-0 text-[#f3d574]" />
+                <ClockGlyph className="h-3 w-3 shrink-0 text-[#f3d574] sm:h-3.5 sm:w-3.5" />
                 <div className="flex flex-col items-center leading-tight">
-                  <span className="font-sans-ui text-[clamp(0.64rem,1.45vh,0.86rem)] font-bold">
+                  <span className="font-sans-ui text-[clamp(0.64rem,min(3.1vw,1.45vh),0.86rem)] font-bold">
                     {copy.colEkhamat}
                   </span>
                   <span
                     dir="rtl"
-                    className="font-arabic-ui text-[clamp(0.66rem,1.5vh,0.88rem)] font-semibold text-[#f7e19c]"
+                    className="font-arabic-ui text-[clamp(0.58rem,min(2.8vw,1.3vh),0.78rem)] font-semibold text-[#f7e19c]"
                   >
                     {URDU_FIXED.colEkhamat}
                   </span>
@@ -449,14 +449,14 @@ export default function MasjidBoard({
 
               {/* Azaan Header (Middle) */}
               <div className="flex items-center justify-center gap-1">
-                <ClockGlyph className="h-3.5 w-3.5 shrink-0 text-[#f3d574]" />
+                <ClockGlyph className="h-3 w-3 shrink-0 text-[#f3d574] sm:h-3.5 sm:w-3.5" />
                 <div className="flex flex-col items-center leading-tight">
-                  <span className="font-sans-ui text-[clamp(0.64rem,1.45vh,0.86rem)] font-bold">
+                  <span className="font-sans-ui text-[clamp(0.64rem,min(3.1vw,1.45vh),0.86rem)] font-bold">
                     {copy.colAzaan}
                   </span>
                   <span
                     dir="rtl"
-                    className="font-arabic-ui text-[clamp(0.66rem,1.5vh,0.88rem)] font-semibold text-[#f7e19c]"
+                    className="font-arabic-ui text-[clamp(0.58rem,min(2.8vw,1.3vh),0.78rem)] font-semibold text-[#f7e19c]"
                   >
                     {URDU_FIXED.colAzaan}
                   </span>
@@ -465,14 +465,14 @@ export default function MasjidBoard({
 
               {/* Namaz Header (Right) */}
               <div className="flex items-center justify-center gap-1">
-                <MasjidBadgeGlyph className="h-3.5 w-3.5 shrink-0 text-[#f3d574]" />
+                <MasjidBadgeGlyph className="h-3 w-3 shrink-0 text-[#f3d574] sm:h-3.5 sm:w-3.5" />
                 <div className="flex flex-col items-center leading-tight">
-                  <span className="font-sans-ui text-[clamp(0.64rem,1.45vh,0.86rem)] font-bold">
+                  <span className="font-sans-ui text-[clamp(0.64rem,min(3.1vw,1.45vh),0.86rem)] font-bold">
                     {copy.colNamaz}
                   </span>
                   <span
                     dir="rtl"
-                    className="font-arabic-ui text-[clamp(0.66rem,1.5vh,0.88rem)] font-semibold text-[#f7e19c]"
+                    className="font-arabic-ui text-[clamp(0.58rem,min(2.8vw,1.3vh),0.78rem)] font-semibold text-[#f7e19c]"
                   >
                     {URDU_FIXED.colNamaz}
                   </span>
@@ -490,7 +490,7 @@ export default function MasjidBoard({
               return (
                 <div
                   key={key}
-                  className={`grid min-h-0 grid-cols-[1fr_1fr_1.18fr] items-stretch gap-1.5 border-b border-[#d4af37]/30 pb-1 last:border-b-0 last:pb-0 sm:gap-2 ${
+                  className={`grid min-h-0 grid-cols-[minmax(0,0.88fr)_minmax(0,0.88fr)_minmax(0,1.44fr)] items-stretch gap-1 border-b border-[#d4af37]/30 pb-1 last:border-b-0 last:pb-0 sm:gap-2 ${
                     isNext ? "rounded-lg bg-[#d4af37]/10" : ""
                   }`}
                 >
@@ -502,25 +502,25 @@ export default function MasjidBoard({
 
                   {/* Namaz Label + Icon (Right) */}
                   <div
-                    className={`flex min-w-0 items-center justify-end gap-1 rounded-xl px-1.5 sm:gap-1.5 sm:px-2 ${
+                    className={`flex min-w-0 items-center justify-end gap-1 rounded-xl ${
                       isJumah
-                        ? "border border-[#d4af37] bg-gradient-to-b from-[#8b141c] to-[#5e0b11] shadow-sm"
-                        : ""
+                        ? "border border-[#d4af37] bg-gradient-to-b from-[#8b141c] to-[#5e0b11] px-1.5 shadow-sm sm:px-2"
+                        : "px-0.5 sm:px-1.5"
                     }`}
                   >
-                    <div className="flex min-w-0 items-baseline justify-end gap-1.5 truncate text-right">
+                    <div className="flex min-w-0 flex-wrap items-baseline justify-end gap-x-1 gap-y-0 text-right leading-none sm:gap-x-1.5">
                       <span
-                        className={`truncate font-bold leading-none text-[#fdf7e2] ${
+                        className={`whitespace-nowrap font-bold leading-none text-[#fdf7e2] ${
                           lang === "te"
-                            ? "font-telugu-ui text-[clamp(0.76rem,1.85vh,1.06rem)]"
-                            : "font-sans-ui text-[clamp(0.82rem,2.05vh,1.16rem)]"
+                            ? "font-telugu-ui text-[clamp(0.72rem,min(3.5vw,1.8vh),1.04rem)]"
+                            : "font-sans-ui text-[clamp(0.78rem,min(3.8vw,1.98vh),1.14rem)]"
                         }`}
                       >
                         {lang === "te" ? labels.te : labels.en}
                       </span>
                       <span
                         dir="rtl"
-                        className="font-arabic-ui shrink-0 text-[clamp(0.88rem,2.2vh,1.28rem)] font-bold leading-none text-[#f7de8d]"
+                        className="font-arabic-ui shrink-0 whitespace-nowrap text-[clamp(0.68rem,min(3.3vw,1.7vh),0.98rem)] font-bold leading-none text-[#f7de8d]"
                       >
                         {labels.urdu}
                       </span>

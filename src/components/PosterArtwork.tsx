@@ -112,10 +112,11 @@ export function MosqueSilhouette() {
 
 export function PrayerIcon({ prayer }: { prayer: PrayerKey }) {
   const color = "#f3d574";
+  const cls = "h-3.5 w-3.5 sm:h-5 sm:w-5 shrink-0";
   switch (prayer) {
     case "fazar":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
           <path d="M4 17h16" />
           <path d="M7 17a5 5 0 0 1 10 0" fill={color} fillOpacity="0.25" />
           <path d="M12 6v3M6.5 9.5l2 2M17.5 9.5l-2 2M3 14h2M19 14h2" />
@@ -123,14 +124,14 @@ export function PrayerIcon({ prayer }: { prayer: PrayerKey }) {
       );
     case "zohar":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
           <circle cx="12" cy="12" r="4" fill={color} fillOpacity="0.3" />
           <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
         </svg>
       );
     case "asar":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
           <path d="M4 17h16" />
           <path d="M8 17a4 4 0 0 1 8 0" fill={color} fillOpacity="0.3" />
           <path d="M12 8v2.5M7 11l1.5 1.5M17 11l-1.5 1.5M4 15h2M18 15h2" />
@@ -138,7 +139,7 @@ export function PrayerIcon({ prayer }: { prayer: PrayerKey }) {
       );
     case "magrib":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
           <path d="M3 16h18" />
           <path d="M7.5 16a4.5 4.5 0 0 1 9 0" fill={color} fillOpacity="0.25" />
           <path d="M6 19.5h12" strokeOpacity="0.65" />
@@ -147,14 +148,14 @@ export function PrayerIcon({ prayer }: { prayer: PrayerKey }) {
       );
     case "isha":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
+        <svg viewBox="0 0 24 24" className={cls} fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round">
           <path d="M14.5 5.5a6.5 6.5 0 1 0 4 11.5 5.5 5.5 0 0 1-4-11.5Z" fill={color} fillOpacity="0.3" />
           <path d="M17.5 7.5l.6 1.2 1.3.2-.9.9.2 1.3-1.2-.6-1.2.6.2-1.3-.9-.9 1.3-.2.6-1.2Z" fill={color} stroke="none" />
         </svg>
       );
     case "jumah":
       return (
-        <svg viewBox="0 0 24 24" className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" fill={color}>
+        <svg viewBox="0 0 24 24" className={cls} fill={color}>
           <rect x="4" y="9" width="2.2" height="11" rx="0.5" />
           <path d="M3.5 9L5.1 5.5L6.7 9Z" />
           <rect x="17.8" y="9" width="2.2" height="11" rx="0.5" />
