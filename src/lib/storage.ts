@@ -127,11 +127,22 @@ export async function saveTimings(next: TimingsData): Promise<TimingsData> {
 export async function getSubscriptions(): Promise<StoredPushSubscription[]> {
   const redis = getRedisClient();
   if (redis) {
-    const all = await redis.hgetall<Record<string, StoredPushSubscription>>(
+    const all = await redis.hgetall<Record<string, StoredPushSubscription | string>>(
       SUBS_KEY
     );
     if (!all) return [];
-    return Object.values(all);
+    return Object.values(all)
+      .map((item) => {
+        if (typeof item === "string") {
+          try {
+            return JSON.parse(item) as StoredPushSubscription;
+          } catch {
+            return null;
+          }
+        }
+        return item;
+      })
+      .filter((item): item is StoredPushSubscription => Boolean(item?.endpoint));
   }
   const local = await readLocalStore();
   return Object.values(local.subscriptions);

@@ -84,7 +84,7 @@ export async function broadcastPushNotification(payload: {
           keys: sub.keys,
         },
         message,
-        { TTL: 60 * 60 * 12 }
+        { TTL: 60 * 60 * 12, urgency: "high" }
       )
     )
   );
@@ -93,7 +93,11 @@ export async function broadcastPushNotification(payload: {
     if (res.status === "fulfilled") {
       sent += 1;
     } else {
-      const err = res.reason as { statusCode?: number } | undefined;
+      const err = res.reason as { statusCode?: number; body?: string } | undefined;
+      console.error("Push send failed:", {
+        statusCode: err?.statusCode,
+        body: err?.body,
+      });
       if (err?.statusCode === 404 || err?.statusCode === 410) {
         staleEndpoints.push(subs[idx].endpoint);
       }
