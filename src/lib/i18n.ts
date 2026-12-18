@@ -30,6 +30,8 @@ export interface BoardTranslations {
   notifyBlocked: string;
   installApp: string;
   iosInstallHint: string;
+  androidInstallHint: string;
+  desktopInstallHint: string;
 }
 
 export const URDU_FIXED = {
@@ -58,6 +60,8 @@ export const SECONDARY_COPY: Record<SecondaryLang, BoardTranslations> = {
     notifyBlocked: "Alerts Blocked",
     installApp: "Install App",
     iosInstallHint: "Tap Share → Add to Home Screen for app & alerts",
+    androidInstallHint: "Tap ⋮ menu (top-right) → Add to Home screen / Install app",
+    desktopInstallHint: "Click the Install icon in the address bar or ⋮ → Install",
   },
   te: {
     masjidName: "మస్జిద్-ఎ-తౌహీద్",
@@ -74,5 +78,7 @@ export const SECONDARY_COPY: Record<SecondaryLang, BoardTranslations> = {
     notifyBlocked: "అలర్ట్‌లు బ్లాక్",
     installApp: "యాప్ ఇన్‌స్టాల్",
     iosInstallHint: "యాప్ & అలర్ట్‌ల కోసం Share → Add to Home Screen నొక్కండి",
+    androidInstallHint: "పైన ⋮ మెనూ నొక్కి → Add to Home screen / Install app ఎంచుకోండి",
+    desktopInstallHint: "అడ్రస్ బార్‌లోని Install ఐకాన్ లేదా ⋮ → Install నొక్కండి",
   },
 };

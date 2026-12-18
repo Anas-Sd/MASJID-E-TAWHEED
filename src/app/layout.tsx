@@ -44,6 +44,11 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Sans+Telugu:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.__mtInstallPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__mtInstallPrompt=e;});window.addEventListener("appinstalled",function(){window.__mtInstallPrompt=null;});`,
+          }}
+        />
       </head>
       <body className="bg-[#052e1e] text-[#11241a] antialiased selection:bg-[#d4af37]/30">
         {children}

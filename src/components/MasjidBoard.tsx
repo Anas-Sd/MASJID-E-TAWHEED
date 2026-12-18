@@ -23,6 +23,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
+declare global {
+  interface Window {
+    __mtInstallPrompt?: BeforeInstallPromptEvent | null;
+  }
+}
+
 function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
@@ -144,20 +150,35 @@ export default function MasjidBoard({
       Boolean(window.navigator.standalone);
     setIsStandalone(standalone);
 
+    if (window.__mtInstallPrompt) {
+      setInstallPrompt(window.__mtInstallPrompt);
+    }
+
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
+      const promptEvent = e as BeforeInstallPromptEvent;
+      window.__mtInstallPrompt = promptEvent;
+      setInstallPrompt(promptEvent);
+    };
+    const onAppInstalled = () => {
+      window.__mtInstallPrompt = null;
+      setInstallPrompt(null);
+      setIsStandalone(true);
+      showToast("App installed on your home screen!");
     };
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    window.addEventListener("appinstalled", onAppInstalled);
 
     if (!("serviceWorker" in navigator)) {
       setPushState("unsupported");
-      return () =>
+      return () => {
         window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+        window.removeEventListener("appinstalled", onAppInstalled);
+      };
     }
 
     navigator.serviceWorker
-      .register("/sw.js")
+      .register("/sw.js", { scope: "/" })
       .then(async (reg) => {
         if (!("PushManager" in window) || !("Notification" in window)) {
           setPushState("unsupported");
@@ -174,8 +195,10 @@ export default function MasjidBoard({
         // SW registration failed silently
       });
 
-    return () =>
+    return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      window.removeEventListener("appinstalled", onAppInstalled);
+    };
   }, []);
 
   const showToast = (msg: string) => {
@@ -253,15 +276,25 @@ export default function MasjidBoard({
   };
 
   const handleInstallClick = async () => {
-    if (installPrompt) {
-      await installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
+    const activePrompt = installPrompt ?? window.__mtInstallPrompt ?? null;
+    if (activePrompt) {
+      await activePrompt.prompt();
+      const choice = await activePrompt.userChoice;
       if (choice.outcome === "accepted") {
+        window.__mtInstallPrompt = null;
         setInstallPrompt(null);
       }
       return;
     }
-    showToast(copy.iosInstallHint);
+
+    const ua = navigator.userAgent;
+    if (/iphone|ipad|ipod/i.test(ua)) {
+      showToast(copy.iosInstallHint);
+    } else if (/android/i.test(ua)) {
+      showToast(copy.androidInstallHint);
+    } else {
+      showToast(copy.desktopInstallHint);
+    }
   };
 
   const nextPrayerKey = useMemo<PrayerKey | null>(() => {
